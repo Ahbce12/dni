@@ -66,9 +66,10 @@ body.touch #menu .it i{font-size:calc(var(--u)*3.6)}
 }
 /* the first screen and the last one */
 #card .big{white-space:pre-line}
-#go{display:none;margin-top:calc(var(--u)*16);padding:calc(var(--u)*6) calc(var(--u)*14);font-family:inherit;font-size:calc(var(--u)*11);color:#fff;background:#000;border:calc(var(--u)*1.5) solid #fff;cursor:pointer;touch-action:manipulation}
-#go:hover,#go:active{color:#ffe14d;border-color:#ffe14d}
-#card.title .big{font-size:calc(var(--u)*24);line-height:1.5}
+#go{display:none;margin-top:calc(var(--u)*18);padding:calc(var(--u)*6) calc(var(--u)*14);font-family:inherit;font-weight:bold;font-size:calc(var(--u)*11);color:#fff;background:none;border:0;cursor:pointer;touch-action:manipulation}
+#go:hover,#go:active{color:#ffe14d}
+#card.title{padding:0 calc(var(--u)*6)}
+#card.title .big{font-size:calc(var(--u)*14.5);white-space:nowrap}
 #card.title .sm{display:none}
 #card.title #go{display:block;pointer-events:auto}
 #card.end .big{font-size:calc(var(--u)*34)}
@@ -1781,7 +1782,7 @@ async function runFrom(start){
 async function main(){
  let start=0;
  try{await Promise.all([bgImg,sheetImg,eyeImg,bagImg,womanImg,massImg,coffinImg].map(i=>i.decode()))}catch(e){}
- showCard('30 DAYS\nFOR\nNOKUTERU');card.classList.add('title');
+ showCard('30 DAYS FOR NOKUTERU');card.classList.add('title');
  await fadeTo(1,0);
  await waitAction();
  if(window.__startDay){const k=DAYS.findIndex(x=>x.n===window.__startDay);if(k>=0)start=k}
